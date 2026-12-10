@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing Awareness Training — CodeAlpha Cyber Security</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-btn.active { background-color: #0f172a; color: #ffffff; }
+    .hotspot-btn.active { ring: 2px; background-color: #fef2f2; border-color: #ef4444; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
+          <i data-lucide="shield-alert" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight">Phishing Awareness Training</h1>
+          <p class="text-xs text-slate-400">CodeAlpha Cyber Security Internship • Interactive Module</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="text-right hidden sm:block">
+          <p class="text-xs text-slate-400">Module Progress</p>
+          <p id="progress-label" class="text-xs font-semibold text-emerald-400">0% Complete</p>
+        </div>
+        <div class="w-28 sm:w-36 h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-slate-950/60 border-t border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto">
+        <button type="button" data-tab="anatomy" class="tab-btn active whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">1. Email &amp; URL Anatomy</button>
+        <button type="button" data-tab="tactics" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">2. Social Engineering</button>
+        <button type="button" data-tab="lab" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">3. Spot-the-Phish Lab</button>
+        <button type="button" data-tab="defense" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">4. Best Practices</button>
+        <button type="button" data-tab="quiz" class="tab-btn whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition">5. Interactive Quiz</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- TAB 1: ANATOMY -->
+    <section id="tab-anatomy" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 mb-2">Module 1 • Fundamentals</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">How to Recognize Phishing Emails &amp; Fake Websites</h2>
+            <p class="text-sm text-slate-600 mt-1">Click any highlighted clue in the simulated email below to inspect how attackers disguise malicious messages.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
+          <!-- Simulated Email -->
+          <div class="lg:col-span-7 border border-slate-200 rounded-xl overflow-hidden bg-white shadow-sm">
+            <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between text-xs text-slate-500">
+              <span>Inbox • Security Alert</span>
+              <span>Today, 09:42 AM</span>
+            </div>
+            <div class="p-4 sm:p-5 space-y-3 text-sm">
+              <div class="space-y-1.5 border-b border-slate-100 pb-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-semibold text-slate-500 w-16">From:</span>
+                  <button type="button" data-clue="sender" class="clue-btn text-left px-2 py-0.5 rounded border border-amber-300 bg-amber-50 hover:bg-amber-100 text-slate-800 font-medium transition">
+                    Microsoft Security Team &lt;alert@micros0ft-support-verify.com&gt;
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-semibold text-slate-500 w-16">Reply-To:</span>
+                  <button type="button" data-clue="replyto" class="clue-btn text-left px-2 py-0.5 rounded border border-amber-300 bg-amber-50 hover:bg-amber-100 text-slate-700 transition">
+                    harvest-desk99@protonmail-relay.ru
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-semibold text-slate-500 w-16">Subject:</span>
+                  <button type="button" data-clue="urgency" class="clue-btn text-left px-2 py-0.5 rounded border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-800 font-semibold transition">
+                    URGENT: Unusual Sign-In Detected — Account Suspended in 2 Hours!
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-3 text-slate-700 leading-relaxed pt-1">
+                <p>
+                  <button type="button" data-clue="greeting" class="clue-btn px-1.5 py-0.5 rounded border border-amber-300 bg-amber-50 hover:bg-amber-100 font-medium transition">Dear Valued User,</button>
+                </p>
+                <p>We detected an unauthorized login attempt from an unrecognized device. To prevent permanent suspension of your mailbox and files, verify your credentials immediately.</p>
+                <div class="py-2">
+                  <button type="button" data-clue="link" class="clue-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition">
+                    <span>Verify Account Now</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                  </button>
+                  <p class="text-xs text-slate-400 mt-1.5 font-mono">Hover preview: http://login.microsoftonline.com.verify-id-882.tk/auth</p>
+                </div>
+                <div class="pt-2 border-t border-slate-100">
+                  <button type="button" data-clue="attachment" class="clue-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-rose-300 bg-rose-50 hover:bg-rose-100 text-xs font-medium text-rose-800 transition">
+                    <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
+                    <span>Security_Report_2026.pdf.html (412 KB)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clue Inspector Panel -->
+          <div class="lg:col-span-5 bg-slate-900 text-white rounded-xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-2">
+                <i data-lucide="search" class="w-4 h-4"></i>
+                <span>Clue Inspector</span>
+              </div>
+              <h3 id="clue-title" class="text-lg font-bold text-white">Click a highlighted element</h3>
+              <p id="clue-desc" class="text-sm text-slate-300 mt-2 leading-relaxed">Select any of the highlighted fields in the email (From, Reply-To, Subject, Greeting, Button, or Attachment) to see the exact attacker technique and how to verify it.</p>
+              <div id="clue-tip-box" class="mt-4 p-3.5 rounded-lg bg-slate-800 border border-slate-700 hidden">
+                <p class="text-xs font-semibold text-emerald-400 uppercase tracking-wide">How to Verify</p>
+                <p id="clue-tip" class="text-xs text-slate-200 mt-1 leading-relaxed"></p>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+              <span>Clues inspected: <strong id="clues-count" class="text-white">0 / 6</strong></span>
+              <span class="text-emerald-400">Inspect all 6 to master</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attack Types Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <h3 class="font-bold text-sm text-slate-900">Bulk Email Phishing</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Mass-sent deceptive emails pretending to be banks, couriers, or cloud providers to harvest passwords at scale.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <h3 class="font-bold text-sm text-slate-900">Spear Phishing &amp; BEC</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Targeted attacks using your name, role, or manager's identity (Business Email Compromise) to authorize wire transfers or data leaks.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <h3 class="font-bold text-sm text-slate-900">Smishing &amp; Vishing</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Phishing over SMS text messages (smishing) or phone calls (vishing) impersonating IT support, tax agencies, or delivery services.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <h3 class="font-bold text-sm text-slate-900">Fake Login Pages</h3>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Pixel-perfect clones of Microsoft 365, Google, or bank portals hosted on typosquatted domains to steal session cookies and MFA codes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SOCIAL ENGINEERING -->
+    <section id="tab-tactics" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200 mb-2">Module 2 • Psychology</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Social Engineering Tactics Attackers Use</h2>
+        <p class="text-sm text-slate-600 mt-1">Phishing succeeds not by breaking encryption, but by hijacking human emotion. Click any tactic to see real attacker scripts and the defensive counter-move.</p>
+
+        <div id="tactics-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SPOT THE PHISH LAB -->
+    <section id="tab-lab" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 mb-2">Module 3 • Real-World Examples</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Spot-the-Phish Lab</h2>
+            <p class="text-sm text-slate-600 mt-1">Analyze each real-world message carefully and decide whether it is <strong>Phishing</strong> or <strong>Legitimate</strong>.</p>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-slate-100 text-xs font-semibold text-slate-700">
+            Lab Score: <span id="lab-score" class="text-slate-900">0 / 4</span>
+          </div>
+        </div>
+
+        <div id="lab-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BEST PRACTICES -->
+    <section id="tab-defense" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">Module 4 • Defense Playbook</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Best Practices &amp; Anti-Phishing Checklist</h2>
+        <p class="text-sm text-slate-600 mt-1">Check off each security habit as you review how it blocks phishing attacks in practice.</p>
+
+        <div id="checklist-container" class="mt-5 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: INTERACTIVE QUIZ -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 mb-2">Module 5 • Assessment</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Phishing Awareness Knowledge Quiz</h2>
+            <p class="text-sm text-slate-600 mt-1">Test your understanding across email headers, URLs, social engineering, and incident response.</p>
+          </div>
+          <button type="button" id="reset-quiz-btn" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">Reset Quiz</button>
+        </div>
+
+        <div id="quiz-container" class="space-y-5"></div>
+
+        <div id="quiz-summary" class="hidden mt-6 p-5 rounded-xl bg-slate-900 text-white">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Assessment Complete</p>
+              <h3 id="quiz-result-title" class="text-xl font-bold mt-1"></h3>
+              <p id="quiz-result-desc" class="text-sm text-slate-300 mt-1"></p>
+            </div>
+            <div class="text-3xl font-extrabold text-emerald-400" id="quiz-final-score"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-4 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>CodeAlpha Cyber Security Internship • Task 2: Phishing Awareness Training</span>
+      <span>Built for interactive learning &amp; security awareness</span>
+    </div>
+  </footer>
+
+  <script>
+    const cluesData = {
+      sender: {
+        title: "Spoofed Display Name & Lookalike Domain",
+        desc: "The display name says 'Microsoft Security Team', which anyone can type freely. The actual domain is 'micros0ft-support-verify.com' (using a zero '0' instead of 'o' — classic typosquatting).",
+        tip: "Always inspect the exact domain after the '@' symbol. Official Microsoft alerts come from verified domains like microsoft.com, never hyphenated lookalikes."
+      },
+      replyto: {
+        title: "Mismatched Reply-To Address",
+        desc: "The Reply-To header points to an unrelated third-party relay ('protonmail-relay.ru'). If you hit Reply, your response goes straight to the attacker.",
+        tip: "Check whether the Reply-To domain matches the organization's official domain before replying or trusting the thread."
+      },
+      urgency: {
+        title: "Artificial Urgency & Fear Trigger",
+        desc: "'Account Suspended in 2 Hours!' is designed to make you panic and click before thinking critically.",
+        tip: "Legitimate security teams rarely give arbitrary 2-hour countdowns demanding you log in through an email link."
+      },
+      greeting: {
+        title: "Generic Salutation",
+        desc: "'Dear Valued User' indicates a mass phishing campaign rather than a personalized notice from a service that knows your account name.",
+        tip: "While spear-phishing can include your real name, generic greetings combined with urgent account threats are a strong red flag."
+      },
+      link: {
+        title: "Deceptive Subdomain Trick",
+        desc: "The URL starts with 'login.microsoftonline.com' to trick your eyes, but the actual registered domain is 'verify-id-882.tk'! Plus it uses unencrypted 'http://'.",
+        tip: "Read URLs from right to left up to the first single slash '/'. The real domain is the part immediately before '.com', '.tk', or '.org'. Never click — navigate manually via your browser bookmark."
+      },
+      attachment: {
+        title: "Double-Extension Malicious Attachment",
+        desc: "'Security_Report_2026.pdf.html' looks like a PDF at a glance, but the real extension is '.html' — opening it launches a local fake login page or credential harvester.",
+        tip: "Never open unexpected '.html', '.zip', '.iso', or macro-enabled Office attachments from unsolicited emails."
+      }
+    };
+
+    const tacticsData = [
+      {
+        name: "Urgency & Scarcity",
+        badge: "Time Pressure",
+        phrase: "\"Your account will be permanently deleted in 30 minutes unless you confirm.\"",
+        counter: "Slow down. Attackers manufacture deadlines so you bypass normal verification."
+      },
+      {
+        name: "Authority & Intimidation",
+        badge: "Executive / Legal",
+        phrase: "\"This is the CEO. I'm in a board meeting—buy 5 gift cards urgently and send the codes.\"",
+        counter: "Verify out-of-band by calling the person on a known internal number or messaging them on your official Slack/Teams."
+      },
+      {
+        name: "Fear & Security Panic",
+        badge: "Fake Breach",
+        phrase: "\"Unauthorized wire transfer of $4,850 initiated. Click here to cancel immediately.\"",
+        counter: "Never click the cancel link in the alert. Open your banking app directly or call the number on the back of your card."
+      },
+      {
+        name: "Curiosity & Gossip",
+        badge: "Emotional Bait",
+        phrase: "\"Updated 2026 Salary & Layoff List — Confidential.xlsx\"",
+        counter: "Unexpected HR or salary files are classic malware lures. Confirm with HR before opening."
+      },
+      {
+        name: "Greed & Reward",
+        badge: "Too Good to Be True",
+        phrase: "\"You've been selected for a $500 employee appreciation voucher—claim today!\"",
+        counter: "Unexpected prizes asking for login credentials or card details for 'shipping' are credential/payment traps."
+      },
+      {
+        name: "Familiarity & Trust",
+        badge: "Brand Impersonation",
+        phrase: "\"DocuSign: Please review and sign the attached invoice.\"",
+                    counter: "Log directly into DocuSign/portal using your saved bookmark rather than following email links."
+      }
+    ];
+
+    const labScenarios = [
+      {
+        id: 1,
+        title: "Scenario 1: PayPal Account Limitation",
+        from: "service@paypa1-resolution.com",
+        subject: "Action Required: Your account has been limited",
+        body: "Dear Customer, We noticed suspicious activity. Visit https://paypa1-resolution.com/restore within 24 hours to avoid permanent closure.",
+        answer: "phish",
+        explanation: "Phishing! Notice the number '1' replacing the letter 'l' in 'paypa1-resolution.com' (typosquatting), generic greeting, and 24-hour threat."
+      },
+      {
+        id: 2,
+        title: "Scenario 2: Internal IT Password Policy Reminder",
+        from: "it-helpdesk@yourcompany.com",
+        subject: "Reminder: Quarterly Password & MFA Checkup",
+        body: "Hi Priya, As part of our quarterly security hygiene, please review your MFA backup methods by going to our internal portal (portal.yourcompany.com) from your browser bookmarks. Do not reply with your password.",
+        answer: "legit",
+        explanation: "Legitimate! Sent from the exact internal domain, uses your name, contains no urgent threat or clickable credential link, and instructs you to use your own bookmark."
+      },
+      {
+        id: 3,
+        title: "Scenario 3: CEO Urgent Request (BEC)",
+        from: "Arjun Mehta (CEO) <arjun.mehta.exec@gmail.com>",
+        subject: "Quick favor — confidential",
+        body: "Hi, I'm stuck in a client presentation and can't take calls. Can you process an urgent vendor invoice of $2,400 right now? I'll approve it in the system tonight.",
+        answer: "phish",
+        explanation: "Phishing (Business Email Compromise)! An executive emailing from a free '@gmail.com' address asking to bypass normal invoice approval and avoid phone calls is a classic BEC attack."
+      },
+      {
+        id: 4,
+        title: "Scenario 4: Courier Delivery Fee SMS",
+        from: "+44 7911 882104 (SMS)",
+        subject: "SMS Text Message",
+        body: "DHL Express: Your parcel #88392 could not be delivered due to unpaid customs ($1.99). Pay here: http://dhl-track-parcel-fee.xyz/pay",
+        answer: "phish",
+        explanation: "Phishing (Smishing)! Couriers do not collect small customs fees via random '.xyz' domains over HTTP. The goal is to steal your credit card details."
+      }
+    ];
+
+    const checklistItems = [
+      { id: "c1", title: "Enable Phishing-Resistant MFA (FIDO2 / Authenticator App)", detail: "Even if an attacker steals your password, MFA blocks unauthorized logins. Hardware keys (FIDO2/WebAuthn) are immune to fake login pages." },
+      { id: "c2", title: "Inspect the Sender Domain & Reply-To Header", detail: "Ignore the display name and verify the exact domain after '@'. Watch for lookalike characters (0 vs O, rn vs m, 1 vs l)." },
+      { id: "c3", title: "Hover Before Clicking & Read URLs Right-to-Left", detail: "Identify the true registered domain immediately before the first single '/'. When in doubt, open a new tab and type the official URL yourself." },
+      { id: "c4", title: "Verify Financial or Urgent Requests Out-of-Band", detail: "If a manager or vendor asks for a wire transfer, gift card, or password reset via email, call them on a known trusted phone number." },
+      { id: "c5", title: "Use a Password Manager", detail: "Password managers auto-fill credentials ONLY on the genuine domain—if it refuses to auto-fill on a login page, you are likely on a spoofed site." },
+      { id: "c6", title: "Understand Email Authentication (SPF, DKIM, DMARC)", detail: "Organizations use SPF (authorized sender IPs), DKIM (cryptographic signature), and DMARC (policy enforcement) to prevent domain spoofing." }
+    ];
+
+    const quizQuestions = [
+      {
+        q: "1. In the URL 'https://login.google.com.account-verify-88.net/signin', which domain actually owns the website?",
+        options: ["google.com", "login.google.com", "account-verify-88.net", "signin.net"],
+        correct: 2,
+        why: "The registered domain is always the part right before the first single '/' — here, 'account-verify-88.net'. 'login.google.com' is just a deceptive subdomain."
+      },
+      {
+        q: "2. What makes Business Email Compromise (BEC) / Spear Phishing harder to spot than bulk phishing?",
+        options: [
+          "It always contains a virus attachment",
+          "It targets specific individuals using real names, roles, and context without obvious malware",
+          "It only happens over phone calls",
+          "It cannot be sent from free email providers"
+        ],
+        correct: 1,
+        why: "BEC relies on social engineering and researched context (e.g., impersonating a CEO or vendor) rather than malicious attachments."
+      },
+      {
+        q: "3. Why does a password manager help protect you against fake phishing websites?",
+        options: [
+          "It encrypts your Wi-Fi connection",
+          "It blocks all incoming emails",
+          "It matches the exact registered domain and won't auto-fill on lookalike URLs",
+          "It automatically deletes phishing emails"
+        ],
+        correct: 2,
+        why: "If you land on 'paypa1.com' instead of 'paypal.com', your password manager won't recognize the domain and won't auto-fill—giving you an instant warning."
+      },
+      {
+        q: "4. Which email authentication standard lets a domain owner publish a policy telling receiving servers what to do when SPF or DKIM fails?",
+        options: ["HTTPS", "DMARC", "WPA3", "ARP"],
+        correct: 1,
+        why: "DMARC builds on SPF and DKIM to instruct receiving mail servers to monitor, quarantine, or reject spoofed emails."
+      },
+      {
+        q: "5. You receive an SMS claiming your bank card is locked and linking to 'http://bank-secure-unlock.info'. What is the safest action?",
+        options: [
+          "Click the link to check if your card number is listed",
+          "Reply 'STOP' to see if it's real",
+          "Ignore the link and call the official number on the back of your physical bank card",
+          "Forward the SMS to your colleagues"
+        ],
+        correct: 2,
+        why: "Never interact with suspicious SMS links. Always use an independent, trusted channel such as the number on your physical card or official app."
+      },
+      {
+        q: "6. If you accidentally clicked a phishing link and entered your password on a work account, what should you do FIRST?",
+        options: [
+          "Delete the email and hope nobody noticed",
+          "Immediately change your password, revoke active sessions, and report it to your IT/Security team",
+          "Turn off your monitor for 10 minutes",
+          "Reply to the attacker asking them to delete your data"
+        ],
+        correct: 1,
+        why: "Speed matters! Changing your password, revoking sessions, and alerting IT/Security immediately limits attacker dwell time."
+      }
+    ];
+
+    const inspectedClues = new Set();
+    const labAnswers = {};
+    const checkedItems = new Set();
+    const quizAnswers = {};
+
+    function updateProgress() {
+      const totalTasks = 6 + labScenarios.length + checklistItems.length + quizQuestions.length;
+      const done = inspectedClues.size + Object.keys(labAnswers).length + checkedItems.size + Object.keys(quizAnswers).length;
+      const pct = Math.round((done / totalTasks) * 100);
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-label').textContent = pct + '% Complete';
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('hidden', p.id !== 'tab-' + target);
+        });
+      });
+    });
+
+    document.querySelectorAll('.clue-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.clue;
+        const data = cluesData[key];
+        if (!data) return;
+        inspectedClues.add(key);
+        document.getElementById('clue-title').textContent = data.title;
+        document.getElementById('clue-desc').textContent = data.desc;
+        document.getElementById('clue-tip').textContent = data.tip;
+        document.getElementById('clue-tip-box').classList.remove('hidden');
+        document.getElementById('clues-count').textContent = inspectedClues.size + ' / 6';
+        updateProgress();
+      });
+    });
+
+    function renderTactics() {
+      const grid = document.getElementById('tactics-grid');
+      grid.innerHTML = tacticsData.map(t => `
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60 hover:bg-white hover:shadow-sm transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 text-sm">${t.name}</h3>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700">${t.badge}</span>
+            </div>
+            <p class="text-xs italic text-rose-700 bg-rose-50 border border-rose-100 rounded-lg p-2.5">${t.phrase}</p>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-200/80">
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-emerald-700">Defensive Move</p>
+            <p class="text-xs text-slate-700 mt-0.5 leading-relaxed">${t.counter}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderLab() {
+      const container = document.getElementById('lab-container');
+      container.innerHTML = labScenarios.map(s => {
+        const userAns = labAnswers[s.id];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = userAns === s.answer;
+        return `
+          <div class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/40">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">${s.title}</h3>
+              ${isAnswered ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${isCorrect ? 'Correct' : 'Incorrect'}</span>` : ''}
+            </div>
+            <div class="text-xs text-slate-500 space-y-0.5 mb-2 font-mono bg-white p-3 rounded-lg border border-slate-200">
+              <div><strong class="text-slate-700">From:</strong> ${s.from.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+              <div><strong class="text-slate-700">Subject:</strong> ${s.subject}</div>
+              <div class="pt-1.5 font-sans text-sm text-slate-800">${s.body}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 mt-3">
+              <button type="button" data-lab-id="${s.id}" data-choice="phish" class="lab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition ${userAns === 'phish' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-rose-50'}">Phishing</button>
+              <button type="button" data-lab-id="${s.id}" data-choice="legit" class="lab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition ${userAns === 'legit' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-emerald-50'}">Legitimate</button>
+            </div>
+            ${isAnswered ? `
+              <div class="mt-3 p-3 rounded-lg text-xs leading-relaxed ${isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200'}">
+                ${s.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.lab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.labId);
+          labAnswers[id] = btn.dataset.choice;
+          const correctCount = labScenarios.filter(s => labAnswers[s.id] === s.answer).length;
+          document.getElementById('lab-score').textContent = `${correctCount} / ${labScenarios.length}`;
+          renderLab();
+          updateProgress();
+        });
+      });
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      container.innerHTML = checklistItems.map(item => {
+        const checked = checkedItems.has(item.id);
+        return `
+          <label class="flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition ${checked ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-slate-200 hover:bg-slate-50'}">
+            <input type="checkbox" data-check-id="${item.id}" class="chk-input mt-1 w-4 h-4 accent-emerald-600 rounded" ${checked ? 'checked' : ''} />
+            <div>
+              <p class="font-semibold text-sm text-slate-900">${item.title}</p>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">${item.detail}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.chk-input').forEach(inp => {
+        inp.addEventListener('change', () => {
+          const id = inp.dataset.checkId;
+          if (inp.checked) checkedItems.add(id);
+          else checkedItems.delete(id);
+          renderChecklist();
+          updateProgress();
+        });
+      });
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = quizQuestions.map((item, qIdx) => {
+        const chosen = quizAnswers[qIdx];
+        const isAnswered = chosen !== undefined;
+        return `
+          <div class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/40">
+            <p class="font-semibold text-sm sm:text-base text-slate-900 mb-3">${item.q}</p>
+            <div class="space-y-2">
+              ${item.options.map((opt, oIdx) => {
+                let cls = "bg-white border-slate-200 text-slate-700 hover:bg-slate-50";
+                if (isAnswered) {
+                  if (oIdx === item.correct) cls = "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold";
+                  else if (oIdx === chosen) cls = "bg-rose-50 border-rose-400 text-rose-900";
+                }
+                return `
+                  <button type="button" data-q="${qIdx}" data-o="${oIdx}" class="quiz-opt w-full text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm transition ${cls}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${isAnswered ? `
+              <div class="mt-3 p-3 rounded-lg text-xs leading-relaxed ${chosen === item.correct ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}">
+                <strong>Explanation:</strong> ${item.why}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qIdx = Number(btn.dataset.q);
+          const oIdx = Number(btn.dataset.o);
+          quizAnswers[qIdx] = oIdx;
+          renderQuiz();
+          updateProgress();
+          checkQuizComplete();
+        });
+      });
+    }
+
+    function checkQuizComplete() {
+      const summary = document.getElementById('quiz-summary');
+      if (Object.keys(quizAnswers).length < quizQuestions.length) {
+        summary.classList.add('hidden');
+        return;
+      }
+      const score = quizQuestions.filter((q, idx) => quizAnswers[idx] === q.correct).length;
+      const pct = Math.round((score / quizQuestions.length) * 100);
+      document.getElementById('quiz-final-score').textContent = `${score} / ${quizQuestions.length}`;
+      document.getElementById('quiz-result-title').textContent = pct >= 80 ? "Strong Phishing Defense!" : "Good Effort — Review the Explanations";
+      document.getElementById('quiz-result-desc').textContent = `You scored ${pct}%. You can explain these exact concepts in your CodeAlpha LinkedIn walkthrough video.`;
+      summary.classList.remove('hidden');
+    }
+
+    document.getElementById('reset-quiz-btn').addEventListener('click', () => {
+      Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]);
+      document.getElementById('quiz-summary').classList.add('hidden');
+      renderQuiz();
+      updateProgress();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTactics();
+      renderLab();
+      renderChecklist();
+      renderQuiz();
+      updateProgress();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
